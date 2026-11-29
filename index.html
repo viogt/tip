@@ -137,7 +137,6 @@
     <button onclick="fileInput.click()" style="background-color: #bfb;border-bottom: 1px solid #999;"><span class="material-symbols-outlined">add_photo_alternate</span>GET&nbsp;IMAGE</button>
     <img id="previewImage" style="width:100%"/>
     <div id="placeHolder" style="text-align: center;"><span class="material-symbols-outlined" style="font-size:140px;color:#bfb">imagesmode</span></div>
-    <input id="img_descript" type="text" placeholder="Image description here..."/>
     <input type="file" id="fileInput" accept="image/*" style="display: none;"/>
   </div>
 
@@ -157,8 +156,22 @@
           <div class="radioBtn"><input type="radio" name="image_align" value="none"><span class="material-symbols-outlined">format_image_inline_left</span></div>
           <div class="radioBtn"><input type="radio" name="image_align" value="right"><span class="material-symbols-outlined">format_image_right</span></div>
     </div>
-    <div style="grid-column: span 2;"><input type="checkbox" id="image_border"/> border<br>
-    <input type="checkbox" id="title_inside"/> title inside</div>
+    <div style="grid-column: span 2;">&#8595; Image filters:</div>
+    <div style="grid-column: span 2;display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px;font-size:12px;">
+          <div class="radioBtn"><input type="radio" name="img_filter" value="" checked><span class="material-symbols-outlined">filter_cancel</span></div>
+          <div class="radioBtn"><input type="radio" name="img_filter" value="filter: grayscale(1) contrast(1.1);"><span class="material-symbols-outlined">contrast</span></div>
+          <div class="radioBtn"><input type="radio" name="img_filter" value="filter: sepia(1) contrast(1.2);"><span class="material-symbols-outlined">camera_roll</span></div>
+    </div>
+    <div style="grid-column: span 2;">&#8595; Image formats:</div>
+    <div style="grid-column: span 2;display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px;font-size:12px;">
+          <div class="radioBtn"><input type="radio" name="img_format" value="none" checked><span class="material-symbols-outlined">format_paint_off</span></div>
+          <div class="radioBtn"><input type="radio" name="img_format" value="dock"><span class="material-symbols-outlined">dock_to_bottom</span></div>
+          <div class="radioBtn"><input type="radio" name="img_format" value="Transp"><span class="material-symbols-outlined">keyboard_full</span></div>
+          <div class="radioBtn"><input type="radio" name="img_format" value="Grayscale"><span class="material-symbols-outlined">capture</span></div>
+          <div class="radioBtn"><input type="radio" name="img_format" value="Sepia"><span class="material-symbols-outlined">vignette</span></div>
+          <div class="radioBtn"><input type="radio" name="img_format" value="Blur"><span class="material-symbols-outlined">toast</span></div>
+    </div>
+    <div style="grid-column: span 2;"><input type="checkbox" id="image_border"/> border</div>
   </div>
   <button onclick="closeDlg(this)">&#x2718; CANCEL</button>
   <button id="imageModalInsert" style="background-color: #bfb;">&#x2714; INSERT</button>
