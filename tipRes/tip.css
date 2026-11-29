@@ -268,19 +268,6 @@ input { accent-color: #080; }
     height: 18px;
 }
 
-#img_descript {
-  width: 100%;
-  background-color: #fff;
-  font-size: .9em;
-  padding: 4px;
-  border: 1px solid #ccc;
-  outline: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: none;
-}
-
 span p {
   font-size:.9em;line-height:1; color: red;
   display: inline-block;
