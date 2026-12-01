@@ -862,7 +862,7 @@ document.getElementById('imageModalInsert').addEventListener('click', (e) => {
 
 //-------------------------- Definitions ---------------------//
 const filter = document.querySelector('#insertImageDlg input[name="img_filter"]:checked').value;
-let algn = '', brd = '', t, tb, im;
+let algn = '', brd = '', t, tb, im, rnd = '';
 if(img_width != '100%') {
   if(img_align == 'left') algn = 'margin-right:.8em; float:left;';
   else if(img_align == 'right') algn = 'margin-left:.8em; float:right;';
@@ -876,35 +876,34 @@ else {
   im = 'width:100%;'
 }
 if(document.querySelector('#image_border').checked) brd = 'border:.8px solid #888;';
+if(document.querySelector('#image_round').checked) rnd = 'border-radius:.5em;';
 
-//-------------------------- End Definitions ---------------------//
 switch(document.querySelector('#insertImageDlg input[name="img_format"]:checked').value) {
 
 case 'none':
-  //t = `<img src="${srcImg.src}" style="${img_width == 'lines'?im:tb}${algn}${brd}${filter}display:block;"/>`;
-  editor.chain().focus().setImage({ src: srcImg.src, style: `${img_width == 'lines'?im:tb}${algn}${brd}${filter}display:block;` }).run();
-  return;
+  t = `<img src="${srcImg.src}" style="${img_width == 'lines'?im:tb}${algn}${brd}${filter}${rnd}display:block;"/>`;
+  break;
 
 case 'dock':
   if(img_width == 'lines') im = `height: calc(${document.getElementById('byLines').value*1 - 1}lh - 2px); width:auto;`;
   const s = `style="display:flex;align-items: flex-end;justify-content: ${img_align == 'none'?'center':img_align};${isBrd?'padding: 0 4px;':''}"`;
   t = `<table style="${tb}${algn}${brd}"><tr><td>
-  <img src="${srcImg.src}" style="${im}${filter}display:block;"/>
+  <img src="${srcImg.src}" style="${im}${filter}${rnd}display:block;"/>
   </td></tr><tr><td ${s}>...</td></tr></table>`;
   break;
 
 case 'Transp':
   t = `<table style="${tb}${algn}${brd}">
   <tr><td style="display: grid;">
-  <img style="grid-area: 1 / 1;${im}${filter}display:block;" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; height:2em; background-color:rgb(0,0,0,.3); color:#fff; align-self: end;text-align:center; line-height:2em; z-index:99;">...</p>
+  <img style="grid-area: 1 / 1;${im}${filter}display:block;${rnd}" src="${srcImg.src}"/>
+  <p style="grid-area: 1 / 1; height:2em; background-color:rgb(0,0,0,.3); color:#fff; align-self: end;text-align:center; line-height:2em; z-index:99;${rnd == '' ? '' : 'border-radius:0 0 .5em .5em;'}">...</p>
   </td></tr></table>`;
   break;
 
 case 'Grayscale':
   if(img_width == 'lines') im = `height: calc(${document.getElementById('byLines').value*1 - 1}lh - 2px - 1.2em); width:auto;`;
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid; border:.8px solid #ccc;padding:.6em .6em 0 .6em;">
-  <img style="grid-area: 1 / 1;${im}${filter}display:block;margin-bottom:1.1lh;" src="${srcImg.src}"/>
+  <img style="grid-area: 1 / 1;${im}${filter}display:block;margin-bottom:1.1lh;${rnd}" src="${srcImg.src}"/>
   <p style="grid-area: 1 / 1;display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
   </td></tr></table>`;
   break;
@@ -912,7 +911,7 @@ case 'Grayscale':
 case 'Sepia':
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid;overflow: hidden;">
   <img style="grid-area: 1 / 1;${im}${filter}" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; background: radial-gradient(ellipse closest-side,transparent 0%,transparent 50%,white 100%); display:flex;align-items: flex-end;justify-content: center;z-index:101;">...</p>
+  <p style="grid-area: 1 / 1; background: radial-gradient(ellipse closest-side,transparent 0%,transparent 50%,white 100%); display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
   </td></tr></table>`;
   break;
 
