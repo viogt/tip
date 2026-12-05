@@ -935,8 +935,8 @@ case 'Blur':
   const f = filter == '' ? 'filter:blur(6px);': filter.slice(0, -1) + " blur(6px);";
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid;overflow: hidden;">
   <img style="grid-area: 1 / 1; ${im}${filter}display:block;" src="${srcImg.src}"/>
-  <img style="grid-area: 1 / 1; ${im}${f}transform: scaleX(1.06);clip-path: inset(calc(100% - 2em) 0 0 0);" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; height:2em; background-color:rgb(255,255,255,.2); border-top:1px solid rgb(255,255,255,.4); align-self: end;text-align:center; line-height:2em; z-index:99;">...</p>
+  <img style="grid-area: 1 / 1; ${im}${f}transform: scaleX(1.06);clip-path: inset(calc(100% - 2.2em) 0 0 0);" src="${srcImg.src}"/>
+  <p style="grid-area: 1 / 1; height:2.2em; background-color:rgb(255,255,255,.2); border-top:1px solid rgb(255,255,255,.4); align-self: end;text-align:center; line-height:2.2em; z-index:99;">...</p>
   </td></tr></table>`;
   break;
 }
@@ -1029,13 +1029,13 @@ console.log('INPUT', inp);
   }
   const parts = inp.split(' ');
   if(parts.length < 2) {
-    editor.chain().focus().insertContent(`<span class="material-symbols-outlined" style="font-size: 1em;">${inp}</span> `,
+    editor.chain().focus().insertContent(`<span class="material-symbols-outlined" style="font-size: 1em;">${inp}</span>`,
         { parseOptions: { preserveWhitespace: false },
     }).run();
     return;
   }
   let x = parseInt(parts[1], 10); if(isNaN(x)) return;
-  editor.chain().focus().insertContent(`<span class="material-symbols-outlined" style="font-size: ${x}lh; line-height:1; float: left; margin-right: 10px;">${parts[0]}</span>`,
+  editor.chain().focus().insertContent(`<span class="material-symbols-outlined" style="font-size: ${x}lh; line-height:1; float: left;">${parts[0]}</span>`,
     { parseOptions: { preserveWhitespace: false },
   }).run();
 });

@@ -10,7 +10,6 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font:normal 15px Arial;
   background-color: #e0e0e0;
   font-family: var(--font-fam);
   font-size: var(--font-size);
@@ -118,7 +117,7 @@ p {
 
 .fineprint {
   font-weight: 100;
-  font-size: 13px;
+  font-size: .8em;
   line-height: 1.1;
 }
 
