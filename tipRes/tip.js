@@ -936,7 +936,7 @@ case 'Blur':
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid;overflow: hidden;">
   <img style="grid-area: 1 / 1; ${im}${filter}display:block;" src="${srcImg.src}"/>
   <img style="grid-area: 1 / 1; ${im}${f}transform: scaleX(1.06);clip-path: inset(calc(100% - 2.2em) 0 0 0);" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; height:2.2em; background-color:rgb(255,255,255,.2); border-top:1px solid rgb(255,255,255,.4); align-self: end;text-align:center; line-height:2.2em; z-index:99;">...</p>
+  <p style="grid-area: 1 / 1; height:2.2em; background-color:rgb(255,255,255,.2); box-shadow: inset 0 1px 3px rgba(255,255,255,.4); align-self: end;text-align:center; line-height:2.2em; z-index:99;">...</p>
   </td></tr></table>`;
   break;
 }
