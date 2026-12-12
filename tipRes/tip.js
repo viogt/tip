@@ -374,7 +374,7 @@ document.querySelectorAll('[data-command]').forEach(button => {
   return true;
 });
 				//editor.commands.insertContent({ type: 'text', text: '\u00A0' });
-				console.log(JSON.stringify(editor.getJSON()));
+				console.log("JSON:\n" + JSON.stringify(editor.getJSON()));
 			},
             left: () => editor.chain().focus().setTextAlign('left').run(),
             center: () => editor.chain().focus().setTextAlign('center').run(),
