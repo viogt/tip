@@ -374,7 +374,7 @@ const { from, to } = state.selection;
 view.dispatch(state.tr.insertText('\u00A0', from, to).scrollIntoView());
 view.focus();
 				//editor.commands.insertContent({ type: 'text', text: '\u00A0' });
-				console.log("J S O N:\n" + JSON.stringify(editor.getJSON()));
+				console.log("NBSP:\n" + JSON.stringify(editor.getJSON()).replace(/\u00A0/g, '[NBSP]'));
 			},
             left: () => editor.chain().focus().setTextAlign('left').run(),
             center: () => editor.chain().focus().setTextAlign('center').run(),
