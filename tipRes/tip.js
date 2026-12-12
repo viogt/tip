@@ -23,12 +23,13 @@ const NonBreakingSpace = Extension.create({
   name: 'nonBreakingSpace',
   addKeyboardShortcuts() {
     return {
-      'Shift-Space': ({ editor }) =>
+      'Shift-Space': ({ editor }) => {
         editor.commands.command(({ tr }) => {
           tr.insertText('\u00A0');
-			console.log(JSON.stringify(editor.getJSON()));
           return true;
         }),
+			console.log(JSON.stringify(editor.getJSON()));
+			}
     };
   },
 });
