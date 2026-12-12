@@ -23,13 +23,11 @@ const NonBreakingSpace = Extension.create({
   name: 'nonBreakingSpace',
   addKeyboardShortcuts() {
     return {
-      'Shift-Space': ({ editor }) => {
+      'Shift-Space': ({ editor }) => 
         editor.commands.command(({ tr }) => {
           tr.insertText('\u00A0');
           return true;
         }),
-			console.log(JSON.stringify(editor.getJSON()));
-			}
     };
   },
 });
@@ -370,7 +368,10 @@ document.querySelectorAll('[data-command]').forEach(button => {
             italic: () => editor.chain().focus().toggleItalic().run(),
             chenar: () => editor.chain().focus().toggleMark('customSpan', { class: 'chenar' }).run(),
             underline: () => editor.chain().focus().toggleUnderline().run(),
-            nbsp: () => editor.commands.insertContent({ type: 'text', text: '\u00A0' }),
+            nbsp: () => {
+				editor.commands.insertContent({ type: 'text', text: '\u00A0' });
+				console.log(JSON.stringify(editor.getJSON()));
+			},
             left: () => editor.chain().focus().setTextAlign('left').run(),
             center: () => editor.chain().focus().setTextAlign('center').run(),
             right: () => editor.chain().focus().setTextAlign('right').run(),
