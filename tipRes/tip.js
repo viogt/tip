@@ -19,6 +19,19 @@ import { Mark, mergeAttributes } from 'https://esm.sh/@tiptap/core@2.11.5';
 import { Node } from 'https://esm.sh/@tiptap/core@2.11.5';
 import DOMPurify from 'https://esm.sh/dompurify';
 
+const NonBreakingSpace = Extension.create({
+  name: 'nonBreakingSpace',
+  addKeyboardShortcuts() {
+    return {
+      'Shift-Space': ({ editor }) =>
+        editor.commands.command(({ tr }) => {
+          tr.insertText('\u00A0');
+          return true;
+        }),
+    };
+  },
+});
+
 const InlineSvg = Node.create({
   name: 'inlineSvg',
   group: 'inline',
