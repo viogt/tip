@@ -26,6 +26,7 @@ const NonBreakingSpace = Extension.create({
       'Shift-Space': ({ editor }) =>
         editor.commands.command(({ tr }) => {
           tr.insertText('\u00A0');
+			console.log(JSON.stringify(editor.getJSON()));
           return true;
         }),
     };
