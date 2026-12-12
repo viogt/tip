@@ -19,19 +19,6 @@ import { Mark, mergeAttributes } from 'https://esm.sh/@tiptap/core@2.11.5';
 import { Node } from 'https://esm.sh/@tiptap/core@2.11.5';
 import DOMPurify from 'https://esm.sh/dompurify';
 
-const NonBreakingSpace = Extension.create({
-  name: 'nonBreakingSpace',
-  addKeyboardShortcuts() {
-    return {
-      'Shift-Space': ({ editor }) => 
-        editor.commands.command(({ tr }) => {
-          tr.insertText('\u00A0');
-          return true;
-        }),
-    };
-  },
-});
-
 const InlineSvg = Node.create({
   name: 'inlineSvg',
   group: 'inline',
@@ -368,14 +355,7 @@ document.querySelectorAll('[data-command]').forEach(button => {
             italic: () => editor.chain().focus().toggleItalic().run(),
             chenar: () => editor.chain().focus().toggleMark('customSpan', { class: 'chenar' }).run(),
             underline: () => editor.chain().focus().toggleUnderline().run(),
-            nbsp: () => {
-				const { state, view } = editor;
-const { from, to } = state.selection;
-view.dispatch(state.tr.insertText('\u00A0', from, to).scrollIntoView());
-view.focus();
-				//editor.commands.insertContent({ type: 'text', text: '\u00A0' });
-				console.log("NBSP:\n" + JSON.stringify(editor.getJSON()).replace(/\u00A0/g, '[NBSP]'));
-			},
+            nbsp: () => editor.commands.insertContent({ type: 'text', text: '\u00A0' }),
             left: () => editor.chain().focus().setTextAlign('left').run(),
             center: () => editor.chain().focus().setTextAlign('center').run(),
             right: () => editor.chain().focus().setTextAlign('right').run(),
@@ -519,7 +499,7 @@ document.getElementById('titlu').addEventListener('click', () => {
     <tr><td style="width:100%;padding:0 .6em .6em 0;border-right:1px solid #000;vertical-align:bottom;"><h1>REQUEST</h1></td>
         <td style="width: 1%; white-space: nowrap;padding:0 0 .6em 1em;">${getAddress('to')}</td>
     </tr>
-    <tr><td colspan="2" style="border:1px solid #000;padding:.6em 0;"><p style="text-align: center">The description of the subject-matter<br>to be brought to the attention.</p></td></tr>
+    <tr><td colspan="2" style="border:1px solid #000; border-radius:6px; padding:.6em 0;"><p style="text-align: center">The description of the subject-matter<br>to be brought to the attention.</p></td></tr>
     </table><p></p>`;
     editor.chain().focus().insertContent(tbl, {
         parseOptions: { preserveWhitespace: false },
@@ -762,13 +742,21 @@ document.getElementById('tableModalInsert').addEventListener('click', (e) => {
   if(val.startsWith('listDash')) {
     closeDlg(e.target);
     restoreSelection();
-    const brd = (val == 'listDash') ? true : false;
+    let padLeft = 'padding:0 1em 1em 0;', padRight;
+    if(val == 'listDash') padRight = 'padding:0 0 1em 1em;border-left:.8px solid #000;';
+    else padRight = 'padding:0 0 1em 0;';
+
     let t = '<table>';
     for(let r = 0; r < rows; r++) {
-        t += `<tr><td style="width:2em;${ brd ? 'padding:0 1em 1em 0;border-right:.8px solid #000;' : 'padding:0 1em 1em 0;' }">&ndash;</td>
-        <td style="width:100%;padding:${brd ? '0 0 1em 1em':'0 0 1em 0'};">${lines?lines[r]:'...'}</td></tr>`;
+        if(r == rows-1) {
+          if(val == 'listDash') padRight = padRight.replace('1em 1em;', '0 1em;');
+          else padRight = padRight.replace('1em 0;', '0 0;');
+          padLeft = 'padding:0 1em 0 0;';
+        }
+        t += `<tr><td style="width:2em;${padLeft}">&ndash;</td>
+        <td style="width:100%;${padRight}">${lines?lines[r]:'...'}</td></tr>`;
     }
-    t += '</table><p></p>';
+    t += '</table>';
     editor.chain().focus().insertContent(t, {
         parseOptions: { preserveWhitespace: false },
     }).run();
