@@ -369,10 +369,10 @@ document.querySelectorAll('[data-command]').forEach(button => {
             chenar: () => editor.chain().focus().toggleMark('customSpan', { class: 'chenar' }).run(),
             underline: () => editor.chain().focus().toggleUnderline().run(),
             nbsp: () => {
-				editor.commands.command(({ tr, dispatch }) => {
-  if (dispatch) tr.insertText('\u00A0');
-  return true;
-});
+				const { state, view } = editor;
+const { from, to } = state.selection;
+view.dispatch(state.tr.insertText('\u00A0', from, to).scrollIntoView());
+view.focus();
 				//editor.commands.insertContent({ type: 'text', text: '\u00A0' });
 				console.log("JSON:\n" + JSON.stringify(editor.getJSON()));
 			},
