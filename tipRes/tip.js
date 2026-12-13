@@ -602,22 +602,6 @@ document.getElementById('insertTable') .addEventListener('click', () => {
   else document.getElementById('insertTableDlg').showModal();
 });
 
-function makeBrd(Tbl, flag) {
-  const rs = Tbl.rows.length, cs = Tbl.rows[0].cells.length;
-  let st, ln = flag ? 'border-top: .8px solid #000;' : '';
-  for(let i = 0; i < rs; i++) {
-    for(let c = 0; c < cs; c++) {
-      let t = '.5em', r = t, b = t, l = t;
-      let brd = ln;
-      if(c == 0) l=0; else if(c == cs-1) r=0;
-      if(i == 0) { brd=''; t=0; }
-      else if(i == rs-1) b=0;
-      st = Tbl.rows[i].cells[c].style;
-      st.cssText = `width: ${st.width}; padding: ${t} ${r} ${b} ${l}; ${brd}`;
-    }
-  }
-}
-
 function getTableIndexes() {
   const { $from } = editor.state.selection;
   for (let d = $from.depth; d > 0; d--) {
@@ -643,9 +627,9 @@ window.modTable = function(elm, flag) {
   const T = loc.tbl.toJSON(), R = T.content[ loc.row ];
   const EL = R.content[0].content[0].content[0];
   const { from, to } = loc;
+  const renewable = (EL.marks && EL.marks[0].type == 'customSpan')? true : false;
 
   function reNumer() {
-    if(!EL.marks || EL.marks[0].type != 'customSpan') return;
     let tip = EL.text.charCodeAt(0);
     if(tip >= 48 && tip <= 57) tip = 0;
     else if(tip >= 65 && tip <= 90) tip = 1;
@@ -663,8 +647,11 @@ window.modTable = function(elm, flag) {
 
   if(flag < 2) {                    //---- insert before and after
     const newRow = structuredClone(R);
+    const val = [{ type: 'paragraph', content: [{ type: 'text', text: '...' }] }];
+    if(renewable) newRow.content[1].content = val;
+    else for(let c of newRow.content) c.content = val;
     T.content.splice(loc.row + flag, 0, newRow);
-    reNumer();
+    if(renewable) reNumer();
     editor.chain().focus().insertContentAt({ from, to }, T).run();
     return;  
   }
@@ -678,14 +665,14 @@ window.modTable = function(elm, flag) {
       if(loc.row == T.content.length - 1) return;
       [T.content[loc.row], T.content[loc.row+1]] = [T.content[loc.row+1], T.content[loc.row]];
     }
-    reNumer();
+    if(renewable) reNumer();
     editor.chain().focus().insertContentAt({ from, to }, T).run();
     return;
   }
   if(flag == 2) {
     if(T.content.length == 1) { editor.chain().focus().deleteTable().run(); return; }
     T.content.splice(loc.row, 1);
-    reNumer();
+    if(renewable) reNumer();
     editor.chain().focus().insertContentAt({ from, to }, T).run();
     return;
   }
