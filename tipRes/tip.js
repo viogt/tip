@@ -551,7 +551,7 @@ function makeRemark(mod) {
   const sel = selection.isCollapsed ? '...' : selection.toString();
   const t = `<table><tr>
       <td style="border-right: .8px solid #000; width: 40px;">${svg}</td>
-      <td style="padding-left: 1em;">${sel}</td></tr></table>`;
+      <td style="padding-left: 1em;">${sel}</td></tr></table><p></p>`;
   
   editor.chain().focus().insertContent(t, {
     parseOptions: { preserveWhitespace: false },
@@ -573,7 +573,7 @@ document.querySelector('#signature').addEventListener('click', async () => {
   if(inp == 1) t += `${blk}<td style="width:70%"></td>`;
   else if(inp == 2) t += `${blk}<td style="width:40%"></td>${blk}`;
   else t += `${blk}<td style="width:5%"></td>${blk}<td style="width:5%"></td>${blk}`;
-  t += '</tr></table><br>';
+  t += '</tr></table><p></p>';
 
   editor.chain().focus().insertContent(t, {
     parseOptions: { preserveWhitespace: false },
@@ -737,7 +737,7 @@ document.getElementById('tableModalInsert').addEventListener('click', (e) => {
         t += `<tr><td style="width:2em;padding-right: .6em;">&ndash;</td>
         <td style="width:100%;${val == 'listDash'?'padding-left: .6em;border-left:.8px solid #000;':''}">${lines?lines[r]:'...'}</td></tr>`;
 
-    t += '</table>';
+    t += '</table><p></p>';
     editor.chain().focus().insertContent(t, {
         parseOptions: { preserveWhitespace: false },
     }).run();
@@ -793,7 +793,7 @@ document.getElementById('tableModalInsert').addEventListener('click', (e) => {
         <span style="display:inline-block;width:1.4em;aspect-ratio:1;padding: 0 6px 6px 0;border-right: .8px solid #000;border-bottom: .8px solid #000;border-bottom-right-radius: 60%;">${lt}</span>
         </td><td>${cnt}</td></tr>`;
     }
-    t += '</table>';
+    t += '</table><p></p>';
     editor.chain().focus().insertContent(t, {
         parseOptions: { preserveWhitespace: false },
     }).run();
@@ -829,7 +829,7 @@ document.getElementById('tableModalInsert').addEventListener('click', (e) => {
         <span>${i+1}. Title of the Chapter</span>
         <span style="flex: 1; border-bottom:1px dashed #888;margin-bottom:.25em;">&nbsp;</span>
         <span>${i+1}</span></p></td></tr>`;
-      t += '</table>';
+      t += '</table><p></p>';
     editor.chain().focus().insertContent(t, {
         parseOptions: { preserveWhitespace: false },
     }).run();
@@ -894,7 +894,7 @@ case 'dock':
   const s = `style="display:flex;align-items: flex-end;justify-content: ${img_align == 'none'?'center':img_align};${isBrd?'padding: 0 4px;':''}"`;
   t = `<table style="${tb}${algn}${brd}"><tr><td>
   <img src="${srcImg.src}" style="${im}${filter}${rnd}display:block;"/>
-  </td></tr><tr><td ${s}>...</td></tr></table>`;
+  </td></tr><tr><td ${s}>...</td></tr></table><p></p>`;
   break;
 
 case 'Transp':
@@ -902,7 +902,7 @@ case 'Transp':
   <tr><td style="display: grid;">
   <img style="grid-area: 1 / 1;${im}${filter}display:block;${rnd}" src="${srcImg.src}"/>
   <p style="grid-area: 1 / 1; height:2em; background-color:rgb(0,0,0,.3); color:#fff; align-self: end;text-align:center; line-height:2em; z-index:99;${rnd == '' ? '' : 'border-radius:0 0 .5em .5em;'}">...</p>
-  </td></tr></table>`;
+  </td></tr></table><p></p>`;
   break;
 
 case 'Grayscale':
@@ -910,14 +910,14 @@ case 'Grayscale':
   t = `<table style="${tb}${algn}"><tr><td style="display: grid; border:.8px solid #ccc;padding:.6em .6em 0 .6em;">
   <img style="grid-area: 1 / 1;${im}${filter}display:block;margin-bottom:1.1lh;${rnd}${brd}" src="${srcImg.src}"/>
   <p style="grid-area: 1 / 1;display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
-  </td></tr></table>`;
+  </td></tr></table><p></p>`;
   break;
 
 case 'Sepia':
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid;overflow: hidden;">
   <img style="grid-area: 1 / 1;${im}${filter}" src="${srcImg.src}"/>
   <p style="grid-area: 1 / 1; background: radial-gradient(ellipse closest-side,transparent 0%,transparent 50%,white 100%); display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
-  </td></tr></table>`;
+  </td></tr></table><p></p>`;
   break;
 
 case 'Blur':
@@ -926,7 +926,7 @@ case 'Blur':
   <img style="grid-area: 1 / 1; ${im}${filter}display:block;" src="${srcImg.src}"/>
   <img style="grid-area: 1 / 1; ${im}${f}transform: scaleX(1.06);clip-path: inset(calc(100% - 2.2em) 0 0 0);" src="${srcImg.src}"/>
   <p style="grid-area: 1 / 1; height:2.2em; background-color:rgb(255,255,255,.2); box-shadow: inset 0 1px 3px rgba(255,255,255,.4); align-self: end;text-align:center; line-height:2.2em; z-index:99;">...</p>
-  </td></tr></table>`;
+  </td></tr></table><p></p>`;
   break;
 }
 
