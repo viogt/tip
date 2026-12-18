@@ -891,7 +891,7 @@ case 'none':
 
 case 'dock':
   if(img_width == 'lines') im = `height: calc(${document.getElementById('byLines').value*1 - 1}lh - 2px); width:auto;`;
-  const s = `style="display:flex;align-items: flex-end;justify-content: ${img_align == 'none'?'center':img_align};${isBrd?'padding: 0 4px;':''}"`;
+  const s = `style="font-size:.8em; display:flex;align-items: flex-end;justify-content: ${img_align == 'none'?'center':img_align};${isBrd?'padding: 0 4px;':''}"`;
   t = `<table style="${tb}${algn}${brd}"><tr><td>
   <img src="${srcImg.src}" style="${im}${filter}${rnd}display:block;"/>
   </td></tr><tr><td ${s}>...</td></tr></table><p></p>`;
@@ -901,7 +901,7 @@ case 'Transp':
   t = `<table style="${tb}${algn}${brd}">
   <tr><td style="display: grid;">
   <img style="grid-area: 1 / 1;${im}${filter}display:block;${rnd}" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; height:2em; background-color:rgb(0,0,0,.3); color:#fff; align-self: end;text-align:center; line-height:2em; z-index:99;${rnd == '' ? '' : 'border-radius:0 0 .5em .5em;'}">...</p>
+  <p style="font-size:.8em; grid-area: 1 / 1; height:2em; background-color:rgb(0,0,0,.3); color:#fff; align-self: end;text-align:center; line-height:2em; z-index:99;${rnd == '' ? '' : 'border-radius:0 0 .5em .5em;'}">...</p>
   </td></tr></table><p></p>`;
   break;
 
@@ -909,14 +909,14 @@ case 'Grayscale':
   if(img_width == 'lines') im = `height: calc(${document.getElementById('byLines').value*1 - 1}lh - 2px - 1.2em); width:auto;`;
   t = `<table style="${tb}${algn}"><tr><td style="display: grid; border:.8px solid #ccc;padding:.6em .6em 0 .6em;">
   <img style="grid-area: 1 / 1;${im}${filter}display:block;margin-bottom:1.1lh;${rnd}${brd}" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1;display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
+  <p style="font-size:.8em; grid-area: 1 / 1;display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
   </td></tr></table><p></p>`;
   break;
 
 case 'Sepia':
   t = `<table style="${tb}${algn}${brd}"><tr><td style="display: grid;overflow: hidden;">
   <img style="grid-area: 1 / 1;${im}${filter}" src="${srcImg.src}"/>
-  <p style="grid-area: 1 / 1; background: radial-gradient(ellipse closest-side,transparent 0%,transparent 50%,white 100%); display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
+  <p style="font-size:.8em; grid-area: 1 / 1; background: radial-gradient(ellipse closest-side,transparent 0%,transparent 50%,white 100%); display:flex;align-items: flex-end;justify-content: center;z-index:99;">...</p>
   </td></tr></table><p></p>`;
   break;
 
